@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto — Lumière Studio</title>
+  <meta name="description" content="Contáctanos por WhatsApp, email o redes sociales. Estamos aquí para responder todas tus dudas." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💅</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="contacto">
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">Lumière</div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled">
+    <a href="index.html" class="nav-logo">Lumière <span>Studio</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="reservas.html">Reservar</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="reservas.html" class="nav-cta">Agendar ahora</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-tag reveal">Estamos aquí para ti</div>
+      <h1 class="section-title reveal" style="font-size:clamp(2rem,4vw,3rem);margin-bottom:.75rem">
+        Hablemos ✨
+      </h1>
+      <p class="section-subtitle reveal" style="margin:0 auto">
+        Responderemos tus dudas a la brevedad. También puedes escribirnos directamente por WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section" style="background:var(--white);padding-top:3rem">
+    <div class="container">
+      <div class="contacto-grid">
+
+        <!-- Info -->
+        <div>
+          <div class="section-tag reveal">Nuestros canales</div>
+          <h2 class="section-title reveal">Múltiples formas de contactarnos</h2>
+          <p class="section-subtitle reveal">Elige el canal que prefieras. Siempre hay alguien lista para ayudarte.</p>
+
+          <div class="contact-info">
+            <div class="contact-item reveal" data-delay="1">
+              <div class="contact-icon-wrap">💬</div>
+              <div class="contact-item-text">
+                <strong>WhatsApp</strong>
+                <span>+56 9 1234 5678 — Respuesta inmediata</span>
+              </div>
+            </div>
+            <div class="contact-item reveal" data-delay="2">
+              <div class="contact-icon-wrap">📸</div>
+              <div class="contact-item-text">
+                <strong>Instagram</strong>
+                <span>@lumierestudio — Mira nuestros trabajos</span>
+              </div>
+            </div>
+            <div class="contact-item reveal" data-delay="3">
+              <div class="contact-icon-wrap">✉️</div>
+              <div class="contact-item-text">
+                <strong>Email</strong>
+                <span>hola@lumierestudio.cl</span>
+              </div>
+            </div>
+            <div class="contact-item reveal" data-delay="4">
+              <div class="contact-icon-wrap">📍</div>
+              <div class="contact-item-text">
+                <strong>Ubicación</strong>
+                <span>Santiago, Chile (dirección por confirmar con reserva)</span>
+              </div>
+            </div>
+            <div class="contact-item reveal" data-delay="5">
+              <div class="contact-icon-wrap">🕐</div>
+              <div class="contact-item-text">
+                <strong>Horario de atención</strong>
+                <span>Lunes a Sábado, 10:00 – 19:00 hrs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Redes sociales -->
+          <div style="margin-top:2.5rem" class="reveal">
+            <div style="font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);margin-bottom:1rem">Síguenos</div>
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+              <a href="#" class="btn btn-outline btn-sm">📸 Instagram</a>
+              <a href="#" class="btn btn-outline btn-sm">📘 Facebook</a>
+              <a href="#" class="btn btn-outline btn-sm">🎵 TikTok</a>
+              <a href="#" class="btn btn-outline btn-sm" onclick="openWhatsApp(event)">💬 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="reveal">
+          <div class="contact-form-card">
+            <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;margin-bottom:.4rem">Envíanos un mensaje</h3>
+            <p style="color:var(--taupe);font-size:.88rem;margin-bottom:1.75rem">Te responderemos en menos de 24 horas.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-nombre">Nombre completo <span style="color:var(--blush-deep)">*</span></label>
+              <input type="text" id="contact-nombre" class="form-input" placeholder="Tu nombre" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email <span style="color:var(--blush-deep)">*</span></label>
+                <input type="email" id="contact-email" class="form-input" placeholder="tu@email.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-tel">Teléfono</label>
+                <input type="tel" id="contact-tel" class="form-input" placeholder="+56 9..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-asunto">Asunto</label>
+              <select id="contact-asunto" class="form-select">
+                <option value="">— Selecciona un tema —</option>
+                <option>Consulta sobre servicios</option>
+                <option>Problema con mi reserva</option>
+                <option>Información de precios</option>
+                <option>Trabajo con nosotros</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-mensaje">Mensaje <span style="color:var(--blush-deep)">*</span></label>
+              <textarea id="contact-mensaje" class="form-textarea" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:.75rem">
+              <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="submitContactForm()">
+                ✉️ Enviar mensaje
+              </button>
+              <button class="btn btn-gold btn-sm" style="width:100%;justify-content:center" onclick="openWhatsApp(event)">
+                💬 O escríbenos por WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ rápido -->
+  <section class="section" style="background:var(--cream);padding-top:3rem;padding-bottom:4rem">
+    <div class="container">
+      <div class="text-center reveal">
+        <div class="section-tag">Preguntas frecuentes</div>
+        <h2 class="section-title">Resolvemos tus dudas</h2>
+      </div>
+      <div style="max-width:720px;margin:3rem auto 0;display:flex;flex-direction:column;gap:1rem" id="faq-container">
+        <!-- Se genera con JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-final">
+    <div class="cta-deco-1"></div>
+    <div class="cta-deco-2"></div>
+    <div class="container">
+      <div class="cta-final-inner reveal">
+        <h2 class="cta-final-title">¿Lista para reservar?</h2>
+        <p class="cta-final-sub">No esperes más. Agenda tu hora y empieza a brillar.</p>
+        <div class="cta-final-actions">
+          <a href="reservas.html" class="btn btn-primary btn-lg">✨ Reservar ahora</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">Lumière <span style="color:var(--gold)">Studio</span></div>
+          <p>Estudio de belleza premium especializado en uñas y pestañas.</p>
+          <div class="footer-social">
+            <a href="#" title="Instagram">📸</a>
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="TikTok">🎵</a>
+            <a href="#" title="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Navegación</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="reservas.html">Reservar hora</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Servicios</div>
+          <ul class="footer-links">
+            <li><a href="servicios.html">Manicure</a></li>
+            <li><a href="servicios.html">Pedicure</a></li>
+            <li><a href="servicios.html">Pestañas</a></li>
+            <li><a href="servicios.html">Cejas</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contacto</div>
+          <ul class="footer-links">
+            <li><a href="#">📍 Santiago, Chile</a></li>
+            <li><a href="#">📞 +56 9 1234 5678</a></li>
+            <li><a href="#">✉️ hola@lumierestudio.cl</a></li>
+            <li><a href="#">🕐 Lun–Sáb 10:00–19:00</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Lumière Studio. Todos los derechos reservados.</span>
+        <a href="panel.html" style="color:rgba(255,255,255,.25);font-size:.75rem">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <div class="whatsapp-float">
+    <div class="whatsapp-tooltip">¿Tienes dudas? Escríbenos</div>
+    <div class="whatsapp-btn">💬</div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const FAQS = [
+      { q:'¿Cuánto dura el semipermanente?', a:'El semipermanente dura entre 2 y 3 semanas dependiendo del cuidado. Evita el contacto prolongado con agua caliente y usa guantes al lavar.' },
+      { q:'¿Las extensiones de pestañas dañan mis pestañas naturales?', a:'No, cuando son aplicadas correctamente por una profesional. Usamos un adhesivo médico hipoalergénico y colocamos extensiones del peso adecuado para cada pestaña natural.' },
+      { q:'¿Cómo funciona el abono de reserva?', a:'El abono de $5.000 asegura tu hora y se descuenta del total del servicio. Debes enviarlo por transferencia después de reservar y adjuntar el comprobante por WhatsApp.' },
+      { q:'¿Puedo cancelar o modificar mi reserva?', a:'Sí, puedes cancelar o reagendar con al menos 24 horas de anticipación sin perder tu abono. Con menos tiempo, el abono no es reembolsable.' },
+      { q:'¿Cómo llego al estudio?', a:'La dirección exacta se envía al confirmar tu reserva. Estamos en una ubicación céntrica de Santiago con fácil acceso en metro y locomoción.' },
+    ];
+
+    function renderFAQ() {
+      const container = document.getElementById('faq-container');
+      FAQS.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'reveal';
+        div.dataset.delay = i + 1;
+        div.style.cssText = 'background:var(--white);border-radius:var(--radius-md);border:1px solid var(--cream-deep);overflow:hidden;';
+        div.innerHTML = `
+          <button onclick="toggleFAQ(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;background:none;border:none;cursor:pointer;text-align:left;font-family:var(--font-body);font-size:.92rem;font-weight:600;color:var(--noir);">
+            <span>${item.q}</span>
+            <span class="faq-icon" style="transition:.3s;flex-shrink:0;margin-left:1rem;color:var(--gold)">+</span>
+          </button>
+          <div class="faq-body" style="max-height:0;overflow:hidden;transition:max-height .4s ease">
+            <p style="padding:0 1.5rem 1.25rem;font-size:.88rem;color:var(--taupe);line-height:1.8">${item.a}</p>
+          </div>`;
+        container.appendChild(div);
+      });
+    }
+
+    function toggleFAQ(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = body.style.maxHeight !== '0px' && body.style.maxHeight !== '';
+      
+      // Cerrar todos
+      document.querySelectorAll('.faq-body').forEach(b => { b.style.maxHeight = '0'; });
+      document.querySelectorAll('.faq-icon').forEach(ic => { ic.textContent = '+'; ic.style.transform = ''; });
+
+      if (!isOpen) {
+        body.style.maxHeight = body.scrollHeight + 'px';
+        icon.textContent = '−';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    function openWhatsApp(e) {
+      e.preventDefault();
+      const msg = encodeURIComponent('Hola! Me comunico desde su web. Quisiera hacerles una consulta 💅');
+      window.open(`https://wa.me/56912345678?text=${msg}`, '_blank');
+    }
+
+    function submitContactForm() {
+      const nombre  = document.getElementById('contact-nombre')?.value.trim();
+      const email   = document.getElementById('contact-email')?.value.trim();
+      const mensaje = document.getElementById('contact-mensaje')?.value.trim();
+
+      if (!nombre || !email || !mensaje) {
+        showToast('Por favor completa los campos requeridos', '⚠️');
+        return;
+      }
+
+      // Simular envío
+      showToast('¡Mensaje enviado! Te responderemos pronto', '✅');
+
+      // Limpiar
+      setTimeout(() => {
+        ['contact-nombre','contact-email','contact-tel','contact-mensaje'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+      }, 500);
+    }
+
+    renderFAQ();
+  </script>
+</body>
+</html>

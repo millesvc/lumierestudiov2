@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios — Lumière Studio</title>
+  <meta name="description" content="Descubre todos nuestros servicios de belleza premium: manicure, pedicure, extensiones de pestañas, laminado de cejas y más." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💅</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="servicios">
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">Lumière</div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Lumière <span>Studio</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="reservas.html">Reservar</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="reservas.html" class="nav-cta">Agendar ahora</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-tag reveal">Nuestros servicios</div>
+      <h1 class="section-title reveal" style="font-size:clamp(2.4rem,5vw,3.5rem);max-width:600px;margin:0 auto 1rem">
+        Todo lo que tu belleza necesita
+      </h1>
+      <p class="section-subtitle reveal" style="margin:0 auto 0">
+        Servicios profesionales con productos de primera calidad. Cada detalle diseñado para ti.
+      </p>
+    </div>
+  </section>
+
+  <!-- Filtros + Grid -->
+  <section class="section" style="background:var(--white)">
+    <div class="container">
+      <!-- Barra de filtros -->
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="todos">Todos los servicios</button>
+        <button class="filter-btn" data-filter="manicure">💅 Manicure & Pedicure</button>
+        <button class="filter-btn" data-filter="pestanas">✨ Pestañas</button>
+        <button class="filter-btn" data-filter="otros">🌸 Otros</button>
+      </div>
+
+      <!-- Grid de servicios -->
+      <div class="services-full-grid" id="services-grid">
+        <!-- Se genera con JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-final">
+    <div class="cta-deco-1"></div>
+    <div class="cta-deco-2"></div>
+    <div class="container">
+      <div class="cta-final-inner reveal">
+        <div class="section-tag">¿Decidiste?</div>
+        <h2 class="cta-final-title">Agenda tu servicio favorito ahora</h2>
+        <p class="cta-final-sub">Cupos limitados por día. No dejes pasar tu hora ideal.</p>
+        <div class="cta-final-actions">
+          <a href="reservas.html" class="btn btn-primary btn-lg">✨ Reservar ahora</a>
+          <a href="contacto.html" class="btn btn-outline btn-lg">Hacer una consulta</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">Lumière <span style="color:var(--gold)">Studio</span></div>
+          <p>Estudio de belleza premium especializado en uñas y pestañas. Tu belleza, nuestra pasión.</p>
+          <div class="footer-social">
+            <a href="#" title="Instagram">📸</a>
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="TikTok">🎵</a>
+            <a href="#" title="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Navegación</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="reservas.html">Reservar hora</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Horarios</div>
+          <ul class="footer-links">
+            <li><a href="#">Lun–Vie: 10:00–19:00</a></li>
+            <li><a href="#">Sábado: 10:00–17:00</a></li>
+            <li><a href="#">Domingo: Cerrado</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contacto</div>
+          <ul class="footer-links">
+            <li><a href="#">📍 Santiago, Chile</a></li>
+            <li><a href="#">📞 +56 9 1234 5678</a></li>
+            <li><a href="#">✉️ hola@lumierestudio.cl</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Lumière Studio. Todos los derechos reservados.</span>
+        <a href="panel.html" style="color:rgba(255,255,255,.25);font-size:.75rem">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <div class="whatsapp-float">
+    <div class="whatsapp-tooltip">¿Tienes dudas? Escríbenos</div>
+    <div class="whatsapp-btn">💬</div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // ── Datos de servicios ──
+    const SERVICES_DATA = [
+      { id:'mani-clasico',   nombre:'Manicure Clásico',       precio:12000, duracion:'45 min',  categoria:'manicure', emoji:'💅', desc:'Limado, cutícula y esmaltado tradicional. El cuidado esencial para unas manos perfectas.' },
+      { id:'mani-semiperm',  nombre:'Semipermanente',          precio:18000, duracion:'60 min',  categoria:'manicure', emoji:'✨', desc:'Color intenso que dura hasta 3 semanas sin astillarse. Acabado brillante desde el día 1.' },
+      { id:'mani-acrilico',  nombre:'Uñas Acrílicas',          precio:28000, duracion:'90 min',  categoria:'manicure', emoji:'💎', desc:'Extensiones con estructura acrílica. Resistentes, naturales y con diseño personalizado.' },
+      { id:'mani-gel',       nombre:'Esculpidas en Gel',        precio:32000, duracion:'90 min',  categoria:'manicure', emoji:'🌟', desc:'La opción más natural. Gel duro que imita perfectamente la estructura de la uña.' },
+      { id:'pedi-clasico',   nombre:'Pedicure Clásico',         precio:15000, duracion:'60 min',  categoria:'manicure', emoji:'🦶', desc:'Tratamiento completo de pies: exfoliación, hidratación, cutícula y esmaltado.' },
+      { id:'pedi-spa',       nombre:'Pedicure Spa Premium',     precio:22000, duracion:'75 min',  categoria:'manicure', emoji:'🛁', desc:'Experiencia de spa completa con baño de pies, scrub, mascarilla y masaje relajante.' },
+      { id:'pesta-clasicas', nombre:'Pestañas Clásicas',        precio:25000, duracion:'90 min',  categoria:'pestanas', emoji:'👁️', desc:'Una extensión por pestaña natural. Resultado elegante y sofisticado muy natural.' },
+      { id:'pesta-volumen',  nombre:'Volumen Ruso',             precio:35000, duracion:'120 min', categoria:'pestanas', emoji:'✨', desc:'Técnica avanzada con múltiples extensiones por pestaña. Efecto dramático y lleno.' },
+      { id:'pesta-hybrid',   nombre:'Efecto Híbrido',           precio:30000, duracion:'105 min', categoria:'pestanas', emoji:'💫', desc:'Combinación perfecta entre clásico y volumen. El equilibrio ideal para un look moderno.' },
+      { id:'pesta-lifting',  nombre:'Lifting + Tinte',          precio:22000, duracion:'60 min',  categoria:'pestanas', emoji:'🌙', desc:'Riza y oscurece tus pestañas naturales. Sin extensiones. Hasta 6 semanas de duración.' },
+      { id:'cejas-diseno',   nombre:'Diseño de Cejas',          precio:12000, duracion:'30 min',  categoria:'otros',    emoji:'🌸', desc:'Diseño personalizado según tu rostro. Depilación con hilo o cera para un arco perfecto.' },
+      { id:'cejas-laminado', nombre:'Laminado de Cejas',        precio:18000, duracion:'45 min',  categoria:'otros',    emoji:'🦋', desc:'Alisa y fija tus cejas en la dirección deseada. Efecto peinado natural hasta 6 semanas.' },
+    ];
+
+    let filtroActual = 'todos';
+
+    function renderServices(filtro) {
+      const grid = document.getElementById('services-grid');
+      const items = filtro === 'todos' ? SERVICES_DATA : SERVICES_DATA.filter(s => s.categoria === filtro);
+
+      grid.innerHTML = items.map((s, i) => `
+        <div class="service-full-card reveal" data-delay="${(i % 3) + 1}" data-categoria="${s.categoria}">
+          <div class="service-emoji">${s.emoji}</div>
+          <div class="service-name">${s.nombre}</div>
+          <div class="service-category-badge">${{manicure:'Manicure & Pedicure', pestanas:'Pestañas', otros:'Otros tratamientos'}[s.categoria]}</div>
+          <p class="service-description">${s.desc}</p>
+          <div class="service-meta">
+            <div class="service-price">$${s.precio.toLocaleString('es-CL')}</div>
+            <div class="service-duration">⏱ ${s.duracion}</div>
+          </div>
+          <div style="margin-top:1.25rem">
+            <a href="reservas.html?servicio=${s.id}" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Reservar este servicio</a>
+          </div>
+        </div>
+      `).join('');
+
+      // Re-init scroll animations
+      setTimeout(() => {
+        document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+          const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+          }, {threshold:.1});
+          obs.observe(el);
+        });
+      }, 50);
+    }
+
+    // Filtros
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroActual = btn.dataset.filter;
+        renderServices(filtroActual);
+      });
+    });
+
+    // Check URL param
+    const urlParams = new URLSearchParams(location.search);
+    const categoriaParam = urlParams.get('categoria');
+    if (categoriaParam) {
+      const btn = document.querySelector(`[data-filter="${categoriaParam}"]`);
+      if (btn) { btn.click(); }
+    } else {
+      renderServices('todos');
+    }
+  </script>
+</body>
+</html>

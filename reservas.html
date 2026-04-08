@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservar Hora — Lumière Studio</title>
+  <meta name="description" content="Agenda tu hora de forma rápida y sencilla. Sistema de reservas online disponible 24/7." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💅</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="reservas">
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">Lumière</div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled">
+    <a href="index.html" class="nav-logo">Lumière <span>Studio</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="reservas.html">Reservar</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li><a href="reservas.html" class="nav-cta">Agendar ahora</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero" style="padding:8rem 0 3rem">
+    <div class="container">
+      <div class="section-tag reveal">Sistema de reservas</div>
+      <h1 class="section-title reveal" style="font-size:clamp(2rem,4vw,3rem);margin-bottom:.75rem">
+        Agenda tu hora en segundos
+      </h1>
+      <p class="section-subtitle reveal" style="margin:0 auto">
+        Completa el formulario y asegura tu lugar. Te confirmaremos en minutos.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Layout -->
+  <main style="background:var(--cream);padding-top:2rem;padding-bottom:5rem">
+    <div class="container">
+      <div class="reservas-layout">
+
+        <!-- Formulario -->
+        <div class="reservas-form-container">
+
+          <!-- Steps indicator -->
+          <div class="form-step-indicator">
+            <div class="step-item active" data-step="1">
+              <div class="step-circle">1</div>
+              <div class="step-label">Tus datos</div>
+            </div>
+            <div class="step-item" data-step="2">
+              <div class="step-circle">2</div>
+              <div class="step-label">Servicio & Hora</div>
+            </div>
+            <div class="step-item" data-step="3">
+              <div class="step-circle">3</div>
+              <div class="step-label">Confirmar</div>
+            </div>
+          </div>
+
+          <!-- Paso 1: Datos personales -->
+          <div class="form-section active" data-step="1">
+            <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:500;margin-bottom:.4rem">¡Hola! Cuéntanos sobre ti</h2>
+            <p style="color:var(--taupe);font-size:.9rem;margin-bottom:2rem">Solo necesitamos algunos datos básicos para tu reserva.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="nombre-input">Nombre completo <span>*</span></label>
+              <input type="text" id="nombre-input" class="form-input" placeholder="ej: María González" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="telefono-input">Teléfono / WhatsApp <span>*</span></label>
+              <input type="tel" id="telefono-input" class="form-input" placeholder="ej: +56 9 1234 5678" autocomplete="tel" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email-input">Email (opcional)</label>
+              <input type="email" id="email-input" class="form-input" placeholder="tu@email.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="notas-input">¿Alguna indicación especial?</label>
+              <input type="text" id="notas-input" class="form-input" placeholder="ej: primera vez, alergia a algún producto..." />
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem" data-next-step>
+              Continuar → Elegir servicio
+            </button>
+          </div>
+
+          <!-- Paso 2: Servicio y hora -->
+          <div class="form-section" data-step="2">
+            <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:500;margin-bottom:.4rem">¿Qué servicio deseas?</h2>
+            <p style="color:var(--taupe);font-size:.9rem;margin-bottom:2rem">Elige el servicio, la fecha y el horario que más te acomoda.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="servicio-select">Servicio <span>*</span></label>
+              <select id="servicio-select" class="form-select">
+                <option value="">— Selecciona un servicio —</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="fecha-input">Fecha <span>*</span></label>
+                <input type="date" id="fecha-input" class="form-input" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Horario disponible <span>*</span></label>
+              <p style="font-size:.8rem;color:var(--taupe);margin-bottom:.75rem">
+                ⚪ Disponible &nbsp;|&nbsp; 🔴 Ocupado &nbsp;|&nbsp; ✅ Seleccionado
+              </p>
+              <div class="time-grid" id="time-slots">
+                <div style="color:var(--taupe);font-size:.85rem;grid-column:span 3;padding:.5rem 0">
+                  👆 Selecciona una fecha primero
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:1rem;margin-top:.5rem">
+              <button class="btn btn-outline" style="flex:1;justify-content:center" data-prev-step>← Volver</button>
+              <button class="btn btn-primary" style="flex:2;justify-content:center" data-next-step>Revisar reserva →</button>
+            </div>
+          </div>
+
+          <!-- Paso 3: Confirmación previa -->
+          <div class="form-section" data-step="3">
+            <h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:500;margin-bottom:.4rem">Revisa tu reserva</h2>
+            <p style="color:var(--taupe);font-size:.9rem;margin-bottom:2rem">Confirma que todos los datos sean correctos antes de reservar.</p>
+
+            <div class="confirm-details" style="margin-bottom:1.75rem">
+              <div class="confirm-detail-row">
+                <span>👤 Nombre</span>
+                <span id="preview-nombre">—</span>
+              </div>
+              <div class="confirm-detail-row">
+                <span>✨ Servicio</span>
+                <span id="preview-servicio">—</span>
+              </div>
+              <div class="confirm-detail-row">
+                <span>📅 Fecha</span>
+                <span id="preview-fecha">—</span>
+              </div>
+              <div class="confirm-detail-row">
+                <span>🕐 Hora</span>
+                <span id="preview-hora">—</span>
+              </div>
+              <div class="confirm-detail-row">
+                <span>💰 Valor total</span>
+                <span id="preview-precio" style="color:var(--gold);font-size:1.1rem">—</span>
+              </div>
+            </div>
+
+            <div class="abono-highlight" style="margin-bottom:1.75rem">
+              <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem">Abono requerido</div>
+              <div style="font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--noir)">$5.000</div>
+              <div class="abono-label">Para confirmar tu hora, deberás realizar un abono de $5.000 después de reservar.</div>
+            </div>
+
+            <div style="background:rgba(76,175,80,.08);border:1px solid rgba(76,175,80,.2);border-radius:var(--radius-md);padding:1rem;margin-bottom:1.75rem;font-size:.84rem;color:var(--charcoal)">
+              ✅ Al hacer clic en "Confirmar reserva", aceptas nuestras <strong>políticas de cancelación</strong>. Cancelaciones con menos de 24 hrs de anticipación pierden el abono.
+            </div>
+
+            <div style="display:flex;gap:1rem">
+              <button class="btn btn-outline" style="flex:1;justify-content:center" data-prev-step>← Volver</button>
+              <button class="btn btn-gold" style="flex:2;justify-content:center" id="confirm-reserva">
+                ✅ Confirmar reserva
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sidebar -->
+        <div class="reservas-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-title">📋 Resumen de tu reserva</div>
+            <div class="sidebar-info">
+              <div class="info-row">
+                <div class="info-icon">✨</div>
+                <div class="info-text">
+                  <strong>Servicio</strong>
+                  <span id="sidebar-servicio">—</span>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon">📅</div>
+                <div class="info-text">
+                  <strong>Fecha</strong>
+                  <span id="sidebar-fecha">—</span>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon">🕐</div>
+                <div class="info-text">
+                  <strong>Hora</strong>
+                  <span id="sidebar-hora">—</span>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon">💰</div>
+                <div class="info-text">
+                  <strong>Precio total</strong>
+                  <span id="sidebar-precio">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="abono-highlight">
+              <div class="abono-label" style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.35rem">Abono para confirmar</div>
+              <div class="abono-amount">$5.000</div>
+              <div class="abono-label">Se realiza al finalizar la reserva</div>
+            </div>
+
+            <div style="margin-top:1.75rem;border-top:1px solid var(--cream-deep);padding-top:1.5rem">
+              <div style="font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--taupe);margin-bottom:1rem">Información importante</div>
+              <div style="display:flex;flex-direction:column;gap:.7rem">
+                <div style="font-size:.82rem;color:var(--charcoal);display:flex;gap:.5rem">
+                  <span>📍</span><span>Santiago, Chile</span>
+                </div>
+                <div style="font-size:.82rem;color:var(--charcoal);display:flex;gap:.5rem">
+                  <span>🕐</span><span>Lunes a Sábado 10:00 – 19:00</span>
+                </div>
+                <div style="font-size:.82rem;color:var(--charcoal);display:flex;gap:.5rem">
+                  <span>⚠️</span><span>Cancelar con al menos 24 hrs de anticipación</span>
+                </div>
+                <div style="font-size:.82rem;color:var(--charcoal);display:flex;gap:.5rem">
+                  <span>💅</span><span>El abono se descuenta del valor total</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:1.5rem">
+              <a href="contacto.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">¿Dudas? Contáctanos</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de Confirmación + Abono -->
+  <div class="confirmation-overlay" id="confirmation-overlay">
+    <div class="confirmation-modal">
+      <div class="confirm-check">✅</div>
+      <h2 class="confirm-title">¡Tu hora está reservada!</h2>
+      <p class="confirm-sub">Tu reserva fue registrada correctamente. Para confirmarla definitivamente, realiza el abono.</p>
+
+      <!-- Resumen -->
+      <div class="confirm-details">
+        <div class="confirm-detail-row">
+          <span>👤 Clienta</span>
+          <span id="conf-nombre">—</span>
+        </div>
+        <div class="confirm-detail-row">
+          <span>✨ Servicio</span>
+          <span id="conf-servicio">—</span>
+        </div>
+        <div class="confirm-detail-row">
+          <span>📅 Fecha</span>
+          <span id="conf-fecha">—</span>
+        </div>
+        <div class="confirm-detail-row">
+          <span>🕐 Hora</span>
+          <span id="conf-hora">—</span>
+        </div>
+        <div class="confirm-detail-row">
+          <span>💰 Valor total</span>
+          <span id="conf-precio">—</span>
+        </div>
+        <div class="confirm-detail-row">
+          <span>🔖 ID Reserva</span>
+          <span id="conf-id" style="font-size:.8rem;font-family:monospace">—</span>
+        </div>
+      </div>
+
+      <!-- Datos de abono -->
+      <div class="abono-section">
+        <div class="abono-section-title">💳 Datos para el abono</div>
+        <div class="abono-amount-display">$5.000</div>
+
+        <div class="bank-details">
+          <div class="bank-row">
+            <span>Nombre</span>
+            <span>Valentina Pérez López</span>
+          </div>
+          <div class="bank-row">
+            <span>RUT</span>
+            <span>12.345.678-9</span>
+          </div>
+          <div class="bank-row">
+            <span>Banco</span>
+            <span>Banco Estado</span>
+          </div>
+          <div class="bank-row">
+            <span>Tipo cuenta</span>
+            <span>Cuenta Vista / RUT</span>
+          </div>
+          <div class="bank-row">
+            <span>N° cuenta</span>
+            <span>123456789</span>
+          </div>
+          <div class="bank-row">
+            <span>Asunto</span>
+            <span>Abono reserva belleza</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="confirm-actions">
+        <button class="btn btn-outline" style="width:100%;justify-content:center" id="copy-bank-btn">
+          📋 Copiar datos bancarios
+        </button>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" id="wa-comprobante-btn">
+          💬 Enviar comprobante por WhatsApp
+        </button>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="location.href='index.html'">
+          🏠 Volver al inicio
+        </button>
+      </div>
+
+      <p style="text-align:center;font-size:.76rem;color:var(--taupe);margin-top:1.25rem">
+        Recibirás confirmación por WhatsApp una vez verificado el pago.
+      </p>
+    </div>
+  </div>
+
+  <!-- WhatsApp -->
+  <div class="whatsapp-float">
+    <div class="whatsapp-tooltip">¿Tienes dudas? Escríbenos</div>
+    <div class="whatsapp-btn">💬</div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/reservas.js"></script>
+  <script>
+    // Pre-seleccionar servicio desde URL
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(location.search);
+      const servicioParam = urlParams.get('servicio');
+      if (servicioParam) {
+        setTimeout(() => {
+          const select = document.getElementById('servicio-select');
+          if (select) {
+            select.value = servicioParam;
+            select.dispatchEvent(new Event('change'));
+          }
+        }, 300);
+      }
+    });
+  </script>
+</body>
+</html>

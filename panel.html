@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Lumière Studio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💅</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Login overlay -->
+  <div class="login-overlay" id="login-overlay" style="display:none">
+    <div class="login-box">
+      <div class="login-logo">Lumière <span style="color:var(--gold)">Studio</span></div>
+      <p class="login-sub">Panel de administración</p>
+      <form id="login-form">
+        <div class="form-group" style="text-align:left;margin-bottom:1rem">
+          <label class="form-label" for="admin-password">Contraseña</label>
+          <input type="password" id="admin-password" class="form-input" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+          Entrar al panel
+        </button>
+      </form>
+      <div class="login-hint">
+        🔑 Demo: usa la contraseña <strong>lumiere2024</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Layout -->
+  <div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-logo">Lumière Studio</div>
+      <div class="admin-logo-sub">Panel de control</div>
+
+      <nav class="admin-nav">
+        <div class="admin-nav-item active" data-section="reservas">
+          <span class="nav-icon">📅</span> Reservas
+        </div>
+        <div class="admin-nav-item" data-section="clientes">
+          <span class="nav-icon">👥</span> Clientes
+        </div>
+        <div class="admin-nav-item" data-section="servicios">
+          <span class="nav-icon">✨</span> Servicios
+        </div>
+        <div class="admin-nav-item" data-section="estadisticas">
+          <span class="nav-icon">📊</span> Estadísticas
+        </div>
+        <div class="admin-nav-item" data-section="configuracion">
+          <span class="nav-icon">⚙️</span> Configuración
+        </div>
+      </nav>
+
+      <div style="margin-top:auto;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08);margin-top:3rem">
+        <a href="index.html" class="admin-nav-item" style="text-decoration:none">
+          <span class="nav-icon">🌐</span> Ver web
+        </a>
+        <div class="admin-nav-item" id="logout-btn">
+          <span class="nav-icon">🚪</span> Cerrar sesión
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+
+      <!-- Topbar -->
+      <div class="admin-topbar">
+        <h1>Panel de Reservas</h1>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <div id="current-date" style="font-size:.85rem;color:var(--taupe)"></div>
+          <a href="reservas.html" class="btn btn-gold btn-sm">+ Nueva reserva</a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="admin-stats">
+        <div class="stat-card">
+          <div class="stat-label">Total reservas</div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-change">En el sistema</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Reservas hoy</div>
+          <div class="stat-value" id="stat-hoy">0</div>
+          <div class="stat-change">📅 Hoy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Confirmadas</div>
+          <div class="stat-value" id="stat-confirmadas">0</div>
+          <div class="stat-change" style="color:#4CAF50">✅ Con abono</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pendientes</div>
+          <div class="stat-value" id="stat-pendientes">0</div>
+          <div class="stat-change" style="color:#FF9800">⏳ Sin confirmar</div>
+        </div>
+      </div>
+
+      <!-- Tabla de reservas -->
+      <div class="admin-table-container">
+        <div class="admin-table-header">
+          <div class="admin-table-title">📋 Todas las reservas</div>
+          <div class="admin-search">
+            <span>🔍</span>
+            <input type="text" id="admin-search-input" placeholder="Buscar por nombre o servicio..." />
+          </div>
+        </div>
+
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Monto</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="reservas-tbody">
+              <tr>
+                <td colspan="7" style="text-align:center;padding:3rem;color:var(--taupe)">
+                  Cargando reservas...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="padding:1.25rem 1.75rem;border-top:1px solid var(--cream-deep);font-size:.8rem;color:var(--taupe);display:flex;align-items:center;justify-content:space-between">
+          <span>Los datos se almacenan localmente en este navegador</span>
+          <button onclick="exportarCSV()" class="btn btn-outline btn-sm">📥 Exportar CSV</button>
+        </div>
+      </div>
+
+      <!-- Info demo -->
+      <div style="background:rgba(201,169,110,.08);border:1px solid rgba(201,169,110,.2);border-radius:var(--radius-md);padding:1.25rem 1.5rem;margin-top:1.5rem;font-size:.85rem;color:var(--charcoal)">
+        <strong>💡 Modo Demo:</strong> Este panel usa localStorage del navegador. Para producción, conecta Firebase o un backend real. Haz algunas reservas desde <a href="reservas.html" style="color:var(--gold);font-weight:600">la página de reservas</a> para ver los datos aquí.
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    // Fecha actual en topbar
+    document.addEventListener('DOMContentLoaded', () => {
+      const el = document.getElementById('current-date');
+      if (el) {
+        const now = new Date();
+        el.textContent = now.toLocaleDateString('es-CL', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+      }
+    });
+
+    // Export CSV
+    function exportarCSV() {
+      const reservas = JSON.parse(localStorage.getItem('lumiere_reservas') || '[]');
+      if (!reservas.length) { alert('No hay reservas para exportar'); return; }
+
+      const headers = ['ID','Nombre','Teléfono','Servicio','Fecha','Hora','Precio','Estado','Creada'];
+      const rows = reservas.map(r => [
+        r.id, r.nombre, r.telefono, r.servicioNombre, r.fecha, r.hora, r.precio, r.estado, r.creadaEn
+      ]);
+
+      const csv = [headers, ...rows].map(row => row.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lumiere-reservas-${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
